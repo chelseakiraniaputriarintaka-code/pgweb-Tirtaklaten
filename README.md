@@ -35,15 +35,17 @@ Halaman dan fitur seru yang tersedia:
 
 **Beranda (`index.html`)**
 
-| Beranda 1 | Beranda 2 | Beranda 3 |
+|  1 |  2 |  3 |
 | :---: | :---: | :---: |
 | ![Beranda 1](docs/beranda1.png) | ![Beranda 2](docs/beranda2.png) | ![Beranda 3](docs/beranda3.png) |
 
 **Katalog Destinasi (`destinasi.php`)**
 
-| Destinasi 1 | Destinasi 2 |
+|  1 | 2 |
 | :---: | :---: |
 | ![Destinasi 1](docs/destinasi1.png) | ![Destinasi 2](docs/destinasi2.png) |
+|  3 |  4 |
+| :---: | :---: |
 | ![Destinasi 3](docs/destinasi3.png) | ![Destinasi 4](docs/destinasi4.png) |
 
 **Peta Interaktif (`map.html`)**
@@ -52,7 +54,7 @@ Halaman dan fitur seru yang tersedia:
 
 **Data Tabel (`table.php`)**
 
-| Tabel Data 1 | Tabel Data 2 |
+| Tabel Data |
 | :---: | :---: |
 | ![Tabel Data 1](docs/tabeldata1.png) | ![Tabel Data 2](docs/tabeldata2.png) |
 
@@ -62,8 +64,6 @@ Halaman dan fitur seru yang tersedia:
 
 **Tentang Web (`tentang.php`)**
 
-| Tentang 1 | Tentang 2 |
-| :---: | :---: |
 | ![Tentang 1](docs/tentangweb1.png) | ![Tentang 2](docs/tentangweb2.png) |
 
 > *Catatan: Pastikan ekstensi file (`.png`/`.jpg`) di atas sama persis dengan yang ada di folder `docs/` ya!*
