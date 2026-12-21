@@ -73,9 +73,6 @@ Aplikasi Sistem Informasi Geografis (WebGIS) berbasis web untuk memetakan, menel
 
 > Sesuaikan ekstensi (`.png`/`.jpg`) dengan nama file asli di folder `docs/`[cite: 9].
 
-## Poster Proyek
-
-- **Poster TirtaKlaten WebGIS**: [Buka Poster di Canva](https://canva.link/r1mf72tzd5pz624)[cite: 10]
 
 ## Cara Menjalankan
 
