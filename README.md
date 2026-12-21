@@ -97,3 +97,16 @@ project_uas/
 ├── tambah.php                # Formulir tambah destinasi baru
 ├── tentang.php               # Halaman informasi aplikasi & sumber data
 └── README.md
+
+## 7. Poster Proyek
+- **Poster TirtaKlaten WebGIS:** [Buka Poster di Canva](https://canva.link/r1mf72tzd5pz624)
+
+## 8. Keterbatasan
+- Formulir tambah dan hapus data belum dilengkapi sistem *login* atau autentikasi pengguna, sehingga paling aman digunakan untuk lingkungan lokal atau demonstrasi tugas.
+- Harga tiket masuk, jam buka, dan ketersediaan fasilitas dapat berubah sewaktu-waktu sesuai kebijakan pengelola masing-masing destinasi.
+- Tampilan *layer* WMS bergantung pada ketersediaan serta aksesibilitas layanan GeoServer yang aktif.
+
+## 9. Identitas Penyusun
+- **Nama:** Chelsea Kirania Putri Arintaka
+- **NIM:** 25/557897/SV/26251
+- **Program Studi:** D4 (Sarjana Terapan) Sistem Informasi Geografis, Sekolah Vokasi, Universitas Gadjah Mada
