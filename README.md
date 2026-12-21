@@ -7,9 +7,9 @@ Aplikasi Sistem Informasi Geografis (WebGIS) berbasis web untuk memetakan, menel
 ## Fitur Utama
 
 - **Beranda (`index.html`)**: Profil singkat TirtaKlaten WebGIS, sorotan destinasi, dan navigasi cepat.
-- **Peta Interaktif (`map.html`)**: Sebaran titik wisata air, fokus lokasi via parameter URL (`id` dan `fokus`), serta *layer* GeoServer WMS (batas administrasi kecamatan, sungai, dan jalan)[cite: 1, 7, 8].
-- **Data Tabel (`table.php`)**: Rekap data dengan pencarian *real-time*, *badge* kategori, tombol fokus peta, *flash message*, dan hapus berbasis `POST` (`hapus.php`)[cite: 1, 8].
-- **Katalog & Input Data (`destinasi.php`, `tambah.php`, `proses_tambah.php`, `tentang.php`)**: Tampilan katalog foto, formulir tambah destinasi, penyimpanan ke database, dan informasi sumber data[cite: 1, 7, 8].
+- **Peta Interaktif (`map.html`)**: Sebaran titik wisata air, fokus lokasi via parameter URL (`id` dan `fokus`), serta *layer* GeoServer WMS (batas administrasi kecamatan, sungai, dan jalan).
+- **Data Tabel (`table.php`)**: Rekap data dengan pencarian *real-time*, *badge* kategori, tombol fokus peta, *flash message*, dan hapus berbasis `POST` (`hapus.php`).
+- **Katalog & Input Data (`destinasi.php`, `tambah.php`, `proses_tambah.php`, `tentang.php`)**: Tampilan katalog foto, formulir tambah destinasi, penyimpanan ke database, dan informasi sumber data.
 
 ## Teknologi Pembangun
 
