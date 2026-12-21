@@ -26,10 +26,10 @@ Aplikasi Sistem Informasi Geografis (WebGIS) berbasis web untuk memetakan, menel
 
 ## Sumber Data
 
-- **Data destinasi wisata air**: Lokasi, jenis, tiket masuk, jam buka, koordinat, dan foto di tabel `wisata_air` (MySQL)[cite: 1, 8].
-- **Batas administrasi kecamatan**: Ina-Geoportal (via GeoServer WMS)[cite: 7, 8].
-- **Jaringan sungai & jalan**: Geoportal Kabupaten Klaten (via GeoServer WMS)[cite: 7, 8].
-- **Peta dasar**: *Basemap* web interaktif pada Leaflet JS[cite: 1, 8].
+- **Data destinasi wisata air**: Lokasi, jenis, tiket masuk, jam buka, koordinat, dan foto di tabel `wisata_air` (MySQL).
+- **Batas administrasi kecamatan**: Ina-Geoportal (via GeoServer WMS).
+- **Jaringan sungai & jalan**: Geoportal Kabupaten Klaten (via GeoServer WMS).
+- **Peta dasar**: *Basemap* web interaktif pada Leaflet JS.
 
 ## Tangkapan Layar
 
@@ -71,16 +71,16 @@ Aplikasi Sistem Informasi Geografis (WebGIS) berbasis web untuk memetakan, menel
 
 ![Tentang 2](docs/tentangweb2.png)
 
-> Sesuaikan ekstensi (`.png`/`.jpg`) dengan nama file asli di folder `docs/`[cite: 9].
+> Sesuaikan ekstensi (`.png`/`.jpg`) dengan nama file asli di folder `docs/`.
 
 
 ## Cara Menjalankan
 
 1. Nyalakan **Apache** dan **MySQL** di XAMPP.
-2. Letakkan proyek di `C:\xampp\htdocs\pgweb\project_uas`[cite: 5, 6].
-3. Siapkan database dan tabel `wisata_air` di phpMyAdmin sesuai `config/koneksi.php`[cite: 1, 5, 8].
-4. Aktifkan **GeoServer** bila ingin menampilkan *layer* WMS[cite: 7, 8].
-5. Buka `http://localhost/pgweb/project_uas/index.html`[cite: 1, 5].
+2. Letakkan proyek di `C:\xampp\htdocs\pgweb\project_uas`.
+3. Siapkan database dan tabel `wisata_air` di phpMyAdmin sesuai `config/koneksi.php`.
+4. Aktifkan **GeoServer** bila ingin menampilkan *layer* WMS.
+5. Buka `http://localhost/pgweb/project_uas/index.html.
 
 ## Struktur Folder
 
