@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Interaktif - TirtaKlaten WebGIS</title>
+  <!-- Library UI & Leaflet -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <style>
+    /* Latar belakang bertema air di luar bingkai peta */
+    body.tirta-map-bg {
+      min-height: 100vh;
+      background-color: #cfe0f0;
+      background-image:
+        radial-gradient(circle at 8% 35%, rgba(22, 75, 138, 0.24), transparent 38%),
+        radial-gradient(circle at 92% 65%, rgba(15, 82, 186, 0.22), transparent 40%),
+        linear-gradient(180deg, #dce8f4 0%, #c6d8ea 52%, #d4e3f1 100%);
+    }
+
+    /* Aksen gelombang dekoratif di sisi kanan layar */
+    .map-stage {
+      position: relative;
+      overflow-x: clip;
+    }
+    .map-stage::after {
+      content: "";
+      position: fixed;
+      top: 76px;
+      bottom: 0;
+      right: 0;
+      width: clamp(20px, 6.5vw, 128px);
+      transform: scaleX(-1);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.78;
+      background-repeat: repeat-y;
+      background-size: 100% 220px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='220' viewBox='0 0 128 220'%3E%3Cpath d='M0 40 Q42 14 80 42 T128 36' fill='none' stroke='%23164b8a' stroke-opacity='0.26' stroke-width='2.2'/%3E%3Cpath d='M0 118 Q36 144 76 114 T128 122' fill='none' stroke='%232aa79b' stroke-opacity='0.28' stroke-width='1.8'/%3E%3Cpath d='M0 186 Q50 160 90 188 T128 180' fill='none' stroke='%230F52BA' stroke-opacity='0.24' stroke-width='2.2'/%3E%3Ccircle cx='36' cy='82' r='5' fill='%23164b8a' fill-opacity='0.18'/%3E%3Ccircle cx='62' cy='158' r='4.5' fill='%232aa79b' fill-opacity='0.16'/%3E%3C/svg%3E");
+    }
+    .map-stage > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Bingkai peta diselaraskan dengan lebar container navbar */
+    .map-shell {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 132px);
+      min-height: 520px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #164b8a;
+      box-shadow:
+        0 0 0 1px rgba(0, 47, 108, 0.25),
+        0 14px 34px rgba(10, 38, 78, 0.22);
+      background: #eef5fb;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .leaflet-top.leaflet-right {
+      z-index: 600;
+      margin-top: 14px;
+      margin-right: 14px;
+    }
+
+    /* Panel legenda mengambang di pojok kiri bawah */
+    .legend-box {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 500;
+      width: 255px;
+      max-height: 320px;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid rgba(22, 75, 138, 0.22);
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 47, 108, 0.18);
+      padding: 10px 12px;
+    }
+    .legend-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #002F6C;
+      border-bottom: 1px solid rgba(0, 47, 108, 0.14);
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .legend-section {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #002F6C;
+      margin: 10px 0 6px;
+    }
+    .legend-graphic {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 2px 0 6px;
+    }
+    .legend-pin-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.8rem;
+      color: #1f2937;
+      margin-bottom: 6px;
+    }
+    .legend-num-badge {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #F8F8FF;
+      box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* Marker bernomor ID database & foto popup */
+    .pin-nomor {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 999px;
+      color: #F8F8FF;
+      font-weight: 700;
+      font-size: 0.8rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #F8F8FF;
+      box-shadow: 0 3px 10px rgba(0, 47, 108, 0.45);
+      user-select: none;
+    }
+    .popup-foto {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* Penyesuaian dropdown navbar & skala Leaflet */
+    .dropdown-menu {
+      min-width: 185px;
+      border: 1px solid rgba(0, 47, 108, 0.12);
+    }
+    .dropdown-menu .dropdown-item {
+      font-size: 0.95rem;
+      color: #1f2937;
+    }
+    .dropdown-menu .dropdown-item:hover,
+    .dropdown-menu .dropdown-item:focus {
+      background-color: #f0f7ff;
+      color: #002F6C;
+    }
+    .leaflet-control-scale-line {
+      background: rgba(248, 248, 255, 0.92);
+      border-color: #002F6C;
+      color: #002F6C;
+      font-weight: 600;
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+
+    /* Responsif untuk layar tablet/HP */
+    @media (max-width: 991.98px) {
+      .map-stage::after {
+        display: none;
+      }
+      .map-shell {
+        height: calc(100vh - 124px);
+        min-height: 460px;
+      }
+      .legend-box {
+        width: 220px;
+        max-height: 230px;
+      }
+    }
+  </style>
+</head>
+<body class="tirta-map-bg">
+  <!-- Navigasi utama -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tirta sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <span class="brand-dot"><i class="bi bi-droplet-fill"></i></span>
+        TirtaKlaten WebGIS
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ms-auto gap-1 align-items-lg-center">
+          <a class="nav-link d-inline-flex align-items-center gap-1" href="index.html">
+            <i class="bi bi-house-door-fill"></i> Beranda
+          </a>
+          <a class="nav-link active d-inline-flex align-items-center gap-1" href="map.html">
+            <i class="bi bi-map-fill"></i> Peta
+          </a>
+          <a class="nav-link d-inline-flex align-items-center gap-1" href="table.php">
+            <i class="bi bi-table"></i> Data Tabel
+          </a>
+          <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-inline-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-three-dots"></i> Menu Lain
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-3 py-2">
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="destinasi.php">
+                  <i class="bi bi-grid-3x3-gap-fill"></i> Destinasi
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="tambah.php">
+                  <i class="bi bi-plus-circle-fill"></i> Tambah Data
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="tentang.php">
+                  <i class="bi bi-info-circle-fill"></i> Tentang
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Area peta & legenda -->
+  <main class="map-stage">
+    <div class="container py-3 py-md-4">
+      <div class="map-shell">
+        <div id="map"></div>
+
+        <aside class="legend-box" id="legendBox">
+          <div class="legend-title">
+            <span>Legenda</span>
+            <button type="button" id="toggleLegendBtn" class="btn btn-sm btn-light py-0 px-1" style="font-size:0.72rem;" title="Lipat Legenda">
+              <i class="bi bi-chevron-down"></i>
+            </button>
+          </div>
+          <div id="legendBody">
+            <div class="legend-section">Titik – Wisata Air</div>
+            <div class="legend-pin-row">
+              <span class="legend-num-badge" style="background:#002F6C;"></span>
+              <span>Umbul Alami</span>
+            </div>
+            <div class="legend-pin-row">
+              <span class="legend-num-badge" style="background:#F78F4F;"></span>
+              <span>Waterpark Umbul</span>
+            </div>
+            <div class="legend-pin-row">
+              <span class="legend-num-badge" style="background:#2E9E6B;"></span>
+              <span>River Tubing</span>
+            </div>
+            <div class="legend-pin-row">
+              <span class="legend-num-badge" style="background:#0F52BA;"></span>
+              <span>Waduk</span>
+            </div>
+
+            <!-- Simbol WMS diambil langsung dari GeoServer dengan fallback garis sederhana -->
+            <div class="legend-section">Garis – Sungai</div>
+            <img class="legend-graphic" alt="Legenda Sungai"
+                 src="http://localhost:8080/geoserver/pgweb_uas/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=pgweb_uas:sungai_ln_50k&LEGEND_OPTIONS=fontAntiAliasing:true"
+                 onerror="this.outerHTML='<div class=&quot;legend-pin-row&quot;><span style=&quot;width:22px;height:3px;background:#0F52BA;display:inline-block;&quot;></span>Sungai (1:50K)</div>'">
+
+            <div class="legend-section">Garis – Jalan</div>
+            <img class="legend-graphic" alt="Legenda Jalan"
+                 src="http://localhost:8080/geoserver/pgweb_uas/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=pgweb_uas:jalan_ln_50k&LEGEND_OPTIONS=fontAntiAliasing:true"
+                 onerror="this.outerHTML='<div class=&quot;legend-pin-row&quot;><span style=&quot;width:22px;height:3px;background:#F78F4F;display:inline-block;&quot;></span>Jalan (1:50K)</div>'">
+
+            <div class="legend-section">Polygon – Batas Administrasi Kecamatan</div>
+            <img class="legend-graphic" alt="Legenda Batas Kecamatan"
+                 src="http://localhost:8080/geoserver/pgweb_uas/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&LAYER=pgweb_uas:batas_admin_kec_klaten&LEGEND_OPTIONS=fontAntiAliasing:true;forceLabels:on"
+                 onerror="this.outerHTML='<div class=&quot;small text-muted&quot;>Legenda WMS belum termuat.</div>'">
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // 1. Inisialisasi peta berpusat di Kabupaten Klaten
+    const KLATEN_CENTER = [-7.7058, 110.6069];
+    const map = L.map('map', { zoomControl: false }).setView(KLATEN_CENTER, 11);
+
+    L.control.zoom({ position: 'topleft' }).addTo(map);
+    L.control.scale({ position: 'bottomright', metric: true, imperial: false }).addTo(map);
+
+    // 2. Basemap (OSM aktif default, Esri Satelit sebagai opsi)
+    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri'
+    });
+
+    // 3. Layer WMS GeoServer (aktif otomatis dengan transparansi)
+    const wmsUrl = 'http://localhost:8080/geoserver/pgweb_uas/wms';
+    const wmsAdmin = L.tileLayer.wms(wmsUrl, {
+      layers: 'pgweb_uas:batas_admin_kec_klaten',
+      format: 'image/png',
+      transparent: true,
+      opacity: 0.65,
+      zIndex: 410
+    }).addTo(map);
+
+    const wmsSungai = L.tileLayer.wms(wmsUrl, {
+      layers: 'pgweb_uas:sungai_ln_50k',
+      format: 'image/png',
+      transparent: true,
+      opacity: 0.90,
+      zIndex: 420
+    }).addTo(map);
+
+    const wmsJalan = L.tileLayer.wms(wmsUrl, {
+      layers: 'pgweb_uas:jalan_ln_50k',
+      format: 'image/png',
+      transparent: true,
+      opacity: 0.90,
+      zIndex: 430
+    }).addTo(map);
+
+    L.control.layers(
+      { 'OpenStreetMap': osm, 'Citra Satelit': esriSat },
+      {
+        'Batas Kecamatan Klaten': wmsAdmin,
+        'Sungai (1:50K)': wmsSungai,
+        'Jalan (1:50K)': wmsJalan
+      },
+      { position: 'topright' }
+    ).addTo(map);
+
+    // 4. Layer titik wisata air & helper marker bernomor ID database
+    const wisataLayer = L.layerGroup().addTo(map);
+    const markerById = new Map();
+    const markerByNama = new Map();
+
+    function warnaPin(jenis) {
+      const k = (jenis || '').toLowerCase();
+      if (k.includes('waterpark')) return '#F78F4F';
+      if (k.includes('tubing')) return '#2E9E6B';
+      if (k.includes('waduk')) return '#0F52BA';
+      return '#002F6C';
+    }
+
+    function buatIconNomor(nomorDb, jenis) {
+      return L.divIcon({
+        className: '',
+        html: `<div class="pin-nomor" style="background:${warnaPin(jenis)};">${nomorDb}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14]
+      });
+    }
+
+    function renderMarkers(items) {
+      wisataLayer.clearLayers();
+      markerById.clear();
+      markerByNama.clear();
+
+      items.forEach((item, index) => {
+        const lat = parseFloat(item.latitude);
+        const lon = parseFloat(item.longitude);
+        if (Number.isNaN(lat) || Number.isNaN(lon)) return;
+
+        const idDb = item.id !== undefined && item.id !== null && String(item.id).trim() !== ''
+          ? String(item.id).trim()
+          : String(index + 1);
+        const foto = encodeURIComponent((item.foto || 'default-umbul.jpg').trim());
+        const nama = item.nama_tempat || 'Destinasi';
+        const rute = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+
+        const popupHtml = `
+          <div style="min-width:215px;">
+            <img src="assets/img/${foto}" alt="${nama}" class="popup-foto" onerror="this.src='assets/img/default-umbul.jpg'">
+            <div class="fw-bold text-marine">#${idDb} - ${nama}</div>
+            <div class="small text-water-muted mb-1">${item.jenis || '-'} &bull; Kec. ${item.kecamatan || '-'}</div>
+            <div class="small mb-2">Tiket: <b>${item.tiket_masuk || '-'}</b><br>Buka: <b>${item.jam_buka || '-'}</b></div>
+            <a href="${rute}" target="_blank" rel="noopener" class="btn btn-koi btn-sm w-100">Rute Google Maps</a>
+          </div>
+        `;
+
+        const marker = L.marker([lat, lon], {
+          icon: buatIconNomor(idDb, item.jenis),
+          zIndexOffset: 500 - index
+        })
+          .bindPopup(popupHtml)
+          .bindTooltip(`${idDb}. ${nama}`, { direction: 'top', offset: [0, -12] });
+
+        wisataLayer.addLayer(marker);
+        markerById.set(idDb, marker);
+        markerByNama.set(nama.trim().toLowerCase(), marker);
+      });
+    }
+
+    // 5. Ambil data wisata dari API & fokuskan marker jika ada parameter ?id= atau ?fokus=
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+
+    fetch('api/get_wisata.php', { signal: controller.signal })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(json => {
+        const items = Array.isArray(json) ? json : (json.data || []);
+        renderMarkers(items);
+
+        const params = new URLSearchParams(window.location.search);
+        const targetId = (params.get('id') || '').trim();
+        const targetFokus = (params.get('fokus') || '').trim().toLowerCase();
+        const targetMarker = (targetId && markerById.get(targetId)) || (targetFokus && markerByNama.get(targetFokus));
+
+        if (targetMarker) {
+          map.setView(targetMarker.getLatLng(), 15, { animate: false });
+          targetMarker.openPopup();
+        }
+      })
+      .catch(err => console.warn('Fetch wisata gagal/timeout:', err))
+      .finally(() => clearTimeout(timer));
+
+    // 6. Sinkronisasi ukuran peta & tombol lipat legenda
+    window.addEventListener('load', () => setTimeout(() => map.invalidateSize(), 100));
+
+    document.getElementById('toggleLegendBtn').addEventListener('click', function () {
+      const hidden = document.getElementById('legendBody').classList.toggle('d-none');
+      this.querySelector('i').className = hidden ? 'bi bi-chevron-up' : 'bi bi-chevron-down';
+    });
+  </script>
+</body>
+</html>

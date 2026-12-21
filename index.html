@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TirtaKlaten - WebGIS Wisata Air Kabupaten Klaten</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tirta sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <span class="brand-dot"><i class="bi bi-droplet-fill"></i></span>
+        TirtaKlaten WebGIS
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ms-auto gap-1 align-items-lg-center">
+          <a class="nav-link active d-inline-flex align-items-center gap-1" href="index.html">
+            <i class="bi bi-house-door-fill"></i> Beranda
+          </a>
+          <a class="nav-link d-inline-flex align-items-center gap-1" href="map.html">
+            <i class="bi bi-map-fill"></i> Peta
+          </a>
+          <a class="nav-link d-inline-flex align-items-center gap-1" href="table.php">
+            <i class="bi bi-table"></i> Data Tabel
+          </a>
+
+          <div class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-inline-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-three-dots"></i> Menu Lain
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-3">
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2" href="destinasi.php">
+                  <i class="bi bi-grid-3x3-gap-fill"></i> Destinasi
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2" href="tambah.php">
+                  <i class="bi bi-plus-circle-fill"></i> Tambah Data
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2" href="tentang.php">
+                  <i class="bi bi-info-circle-fill"></i> Tentang
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Umbul -->
+    <header class="hero-umbul text-center">
+      <div class="bubbles" aria-hidden="true">
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+        <span class="bubble"></span>
+      </div>
+      <div class="container position-relative">
+        <span class="hero-badge mb-3">
+          <i class="bi bi-water"></i> Kota Seribu Umbul &bull; Kabupaten Klaten
+        </span>
+        <h1 class="display-4 fw-bold mb-3">Jelajahi Pesona Wisata Air Kabupaten Klaten</h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 720px;">
+          Sistem Informasi Geografis berbasis web untuk menelusuri persebaran Umbul Alami, Waterpark Umbul,
+          River Tubing, dan Waduk dengan kejernihan mata air, ikan, serta bebatuan alami.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="map.html" class="btn btn-koi btn-lg">
+            <i class="bi bi-map-fill me-1"></i> Buka Peta Interaktif
+          </a>
+          <a href="destinasi.php" class="btn btn-outline-pearl btn-lg">
+            <i class="bi bi-grid-3x3-gap-fill me-1"></i> Jelajah Katalog
+          </a>
+        </div>
+      </div>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="#F8F8FF" d="M0,64 C240,120 480,0 720,56 C960,112 1200,24 1440,72 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Ringkasan Cepat -->
+    <section class="container py-5">
+      <div class="row text-center g-4">
+        <div class="col-md-4">
+          <div class="card-tirta h-100 p-4">
+            <div class="icon-orb icon-orb-aqua mx-auto mb-3">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <h3 class="fw-bold text-marine mb-1">Berbagai Destinasi</h3>
+            <p class="text-water-muted mb-0">
+              Koordinat, tiket masuk, jam buka, dan foto wisata air di berbagai kecamatan Kabupaten Klaten.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-tirta h-100 p-4">
+            <div class="icon-orb icon-orb-sapphire mx-auto mb-3">
+              <i class="bi bi-layers-fill"></i>
+            </div>
+            <h3 class="fw-bold text-marine mb-1">3 Layer GeoServer WMS</h3>
+            <p class="text-water-muted mb-0">
+              Terintegrasi dengan batas administrasi kecamatan, jaringan jalan, dan jaringan sungai Klaten.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-tirta h-100 p-4">
+            <div class="icon-orb icon-orb-orange mx-auto mb-3">
+              <i class="bi bi-sliders2"></i>
+            </div>
+            <h3 class="fw-bold text-marine mb-1">Interaktif &amp; Dinamis</h3>
+            <p class="text-water-muted mb-0">
+              Leaflet JS, MarkerCluster, Bootstrap 5, DataTables, PHP, dan database MySQL <code>web_gis</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight Kategori Wisata -->
+    <section class="container py-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div>
+          <span class="badge-kategori badge-umbul mb-2"><i class="bi bi-compass"></i> Kategori Tematik</span>
+          <h2 class="fw-bold mb-0">Ragam Karakter Wisata Air</h2>
+        </div>
+        <a href="table.php" class="btn btn-aqua btn-sm">
+          Lihat Tabel Lengkap <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <a href="destinasi.php?jenis=Umbul%20Alami" class="text-decoration-none">
+            <div class="card-tirta h-100 p-4">
+              <div class="icon-orb icon-orb-aqua mb-3"><i class="bi bi-droplet"></i></div>
+              <h5 class="fw-bold">Umbul Alami</h5>
+              <p class="text-water-muted small mb-0">Mata air jernih berdasar batu kali dan ikan alami.</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="destinasi.php?jenis=Waterpark%20Umbul" class="text-decoration-none">
+            <div class="card-tirta h-100 p-4">
+              <div class="icon-orb icon-orb-orange mb-3"><i class="bi bi-brightness-high"></i></div>
+              <h5 class="fw-bold">Waterpark Umbul</h5>
+              <p class="text-water-muted small mb-0">Wahana keluarga dengan aliran mata air segar.</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="destinasi.php?jenis=River%20Tubing" class="text-decoration-none">
+            <div class="card-tirta h-100 p-4">
+              <div class="icon-orb icon-orb-mint mb-3"><i class="bi bi-wind"></i></div>
+              <h5 class="fw-bold">River Tubing</h5>
+              <p class="text-water-muted small mb-0">Susur arus sungai berbatu yang menyegarkan.</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="destinasi.php?jenis=Waduk" class="text-decoration-none">
+            <div class="card-tirta h-100 p-4">
+              <div class="icon-orb icon-orb-sapphire mb-3"><i class="bi bi-tsunami"></i></div>
+              <h5 class="fw-bold">Waduk</h5>
+              <p class="text-water-muted small mb-0">Bentang genangan luas untuk panorama dan rekreasi.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinasi Unggulan -->
+    <section class="container py-5">
+      <div class="text-center mb-4">
+        <span class="badge-kategori badge-waterpark mb-2"><i class="bi bi-stars"></i> Pilihan Populer</span>
+        <h2 class="fw-bold">Destinasi Unggulan Klaten</h2>
+        <p class="text-water-muted mb-0">Cuplikan mata air ikonik sebelum kamu menelusuri seluruh titik di peta.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card-tirta h-100 d-flex flex-column">
+            <img src="assets/img/umbul-ponggok.jpg" alt="Umbul Ponggok" class="card-img-cover"
+                 onerror="this.src='assets/img/hero-umbul.jpg'">
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2">
+                <span class="badge-kategori badge-umbul">Umbul Alami</span>
+              </div>
+              <h5 class="fw-bold">Umbul Ponggok</h5>
+              <p class="text-water-muted small flex-grow-1">
+                Terkenal dengan kejernihan air, ikan tawar, dan spot foto bawah air di atas bebatuan.
+              </p>
+              <a href="map.html?fokus=Umbul%20Ponggok" class="btn btn-koi btn-sm align-self-start">
+                <i class="bi bi-pin-map me-1"></i> Lokasi di Peta
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-tirta h-100 d-flex flex-column">
+            <img src="assets/img/umbul-cokro.jpg" alt="Umbul Cokro" class="card-img-cover"
+                 onerror="this.src='assets/img/hero-umbul.jpg'">
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2">
+                <span class="badge-kategori badge-waterpark">Waterpark Umbul</span>
+              </div>
+              <h5 class="fw-bold">Umbul Cokro</h5>
+              <p class="text-water-muted small flex-grow-1">
+                Perpaduan aliran umbul alami yang teduh dengan wahana air untuk kunjungan keluarga.
+              </p>
+              <a href="map.html?fokus=Umbul%20Cokro" class="btn btn-koi btn-sm align-self-start">
+                <i class="bi bi-pin-map me-1"></i> Lokasi di Peta
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-tirta h-100 d-flex flex-column">
+            <img src="assets/img/umbul-manten.jpg" alt="Umbul Manten" class="card-img-cover"
+                 onerror="this.src='assets/img/hero-umbul.jpg'">
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2">
+                <span class="badge-kategori badge-umbul">Umbul Alami</span>
+              </div>
+              <h5 class="fw-bold">Umbul Manten</h5>
+              <p class="text-water-muted small flex-grow-1">
+                Suasana asri dengan pepohonan rindang, batu alami, dan air yang sejuk menenangkan.
+              </p>
+              <a href="map.html?fokus=Umbul%20Manten" class="btn btn-koi btn-sm align-self-start">
+                <i class="bi bi-pin-map me-1"></i> Lokasi di Peta
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storytelling Ekosistem Mata Air -->
+    <section class="container pb-4">
+      <div class="glass-panel p-4 p-md-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="badge-kategori badge-tubing mb-2"><i class="bi bi-leaf"></i> Ekosistem &amp; Konservasi</span>
+            <h3 class="fw-bold mb-2">Menjaga Kejernihan Umbul &amp; Kehidupan Air</h3>
+            <p class="text-water-muted mb-0">
+              Sumber mata air di Klaten hidup dari keseimbangan hidrogeologi lereng Merapi, batuan dasar,
+              dan vegetasi sekitarnya. Memahami sebaran spasialnya membantu wisatawan memilih lokasi
+              sekaligus mendukung kelestarian habitat ikan dan aliran sungai.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="tentang.php" class="btn btn-aqua">
+              <i class="bi bi-info-circle me-1"></i> Sumber Data &amp; Info
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-tirta">
+    <div class="wave-divider" style="top: -63px; bottom: auto;" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#002F6C" d="M0,48 C320,108 640,0 960,56 C1200,96 1340,36 1440,56 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+    <div class="container py-4 text-center">
+      <p class="mb-1 fw-semibold">TirtaKlaten WebGIS &mdash; Persebaran Wisata Air Kabupaten Klaten</p>
+      <p class="small mb-0">
+        <a href="index.html">Beranda</a> &middot;
+        <a href="destinasi.php">Destinasi</a> &middot;
+        <a href="map.html">Peta Interaktif</a> &middot;
+        <a href="table.php">Data Tabel</a> &middot;
+        <a href="tambah.php">Tambah Data</a> &middot;
+        <a href="tentang.php">Tentang</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
