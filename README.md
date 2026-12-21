@@ -1,19 +1,18 @@
 # 🌊 TirtaKlaten WebGIS — Jelajahi Kesegaran Wisata Air Kabupaten Klaten!
 
-## 1. Nama dan Deskripsi Produk
-**TirtaKlaten WebGIS** adalah aplikasi Sistem Informasi Geografis berbasis web yang dirancang buat memetakan, menelusuri, dan mengelola berbagai destinasi wisata air seru di Kabupaten Klaten—mulai dari umbul mata air jernih, *waterpark*, *river tubing*, hingga waduk! Setiap titik destinasi dilengkapi informasi jenis wisata, kecamatan, harga tiket masuk, jam operasional, foto destinasi, serta titik koordinat akurat yang terhubung langsung dengan peta interaktif.
+Aplikasi Sistem Informasi Geografis (WebGIS) berbasis web untuk memetakan, menelusuri, dan mengelola destinasi wisata air seru di Kabupaten Klaten—mulai dari umbul mata air jernih, *waterpark*, *river tubing*, hingga waduk. Setiap titik destinasi terhubung dengan basis data MySQL, API PHP (`api/get_wisata.php`), peta interaktif Leaflet JS, serta *layer* GeoServer WMS.
 
-Produk ini dibuat sebagai **Proyek Akhir Responsi Praktikum Pemrograman Geospasial: Web (2026/2027)**, Program Studi **D4 (Sarjana Terapan) Sistem Informasi Geografis**, Departemen Teknologi Kebumian, Sekolah Vokasi, **Universitas Gadjah Mada**.
+> Proyek Akhir Responsi Praktikum Pemrograman Geospasial: Web (2026/2027) — D4 (Sarjana Terapan) Sistem Informasi Geografis, Departemen Teknologi Kebumian, Sekolah Vokasi, Universitas Gadjah Mada.
 
-Halaman dan fitur seru yang tersedia:
-- **Beranda (`index.html`)**: Halaman pembuka yang menampilkan profil singkat TirtaKlaten WebGIS, sorotan destinasi wisata air, dan navigasi cepat ke seluruh fitur.
-- **Peta Interaktif (`map.html`)**: Visualisasi sebaran titik wisata air dengan *basemap* interaktif, fitur fokus otomatis ke lokasi tertentu lewat parameter URL (`id` dan `fokus`), serta integrasi *layer* spasial GeoServer WMS (batas administrasi kecamatan, jaringan sungai, dan jaringan jalan).
-- **Data Tabel (`table.php`)**: Rekap lengkap seluruh destinasi dari database MySQL, lengkap dengan fitur **pencarian cepat *real-time***, *badge* kategori warna-warni, tombol pintas **Peta**, notifikasi *flash message*, serta aksi **Hapus** yang aman menggunakan metode `POST` (`hapus.php`).
-- **Katalog Destinasi (`destinasi.php`)**: Tampilan daftar destinasi wisata air yang lebih visual dan nyaman dijelajahi beserta fotonya.
-- **Tambah Data (`tambah.php` & `proses_tambah.php`)**: Formulir praktis untuk menambahkan destinasi wisata air baru agar langsung tersimpan ke database MySQL dan tampil di tabel maupun peta.
-- **Tentang Web (`tentang.php`)**: Informasi latar belakang pembuatan aplikasi serta rincian sumber data spasial yang digunakan.
+## Fitur Utama
 
-## 2. Teknologi Pembangun
+- **Beranda (`index.html`)**: Profil singkat TirtaKlaten WebGIS, sorotan destinasi, dan navigasi cepat.
+- **Peta Interaktif (`map.html`)**: Sebaran titik wisata air, fokus lokasi via parameter URL (`id` dan `fokus`), serta *layer* GeoServer WMS (batas administrasi kecamatan, sungai, dan jalan)[cite: 1, 7, 8].
+- **Data Tabel (`table.php`)**: Rekap data dengan pencarian *real-time*, *badge* kategori, tombol fokus peta, *flash message*, dan hapus berbasis `POST` (`hapus.php`)[cite: 1, 8].
+- **Katalog & Input Data (`destinasi.php`, `tambah.php`, `proses_tambah.php`, `tentang.php`)**: Tampilan katalog foto, formulir tambah destinasi, penyimpanan ke database, dan informasi sumber data[cite: 1, 7, 8].
+
+## Teknologi Pembangun
+
 | Komponen | Teknologi |
 | :--- | :--- |
 | Tampilan | HTML5 & CSS3 |
@@ -25,58 +24,69 @@ Halaman dan fitur seru yang tersedia:
 | Layanan Peta | GeoServer (WMS) |
 | Lingkungan Lokal | XAMPP (Apache & MySQL), Visual Studio Code, Git & GitHub |
 
-## 3. Sumber Data
-- **Data destinasi wisata air:** Data titik lokasi, jam buka, tiket masuk, dan foto destinasi wisata air di Kabupaten Klaten yang dikelola di tabel `wisata_air` pada database MySQL.
-- **Batas administrasi kecamatan:** Data spasial batas kecamatan Kabupaten Klaten dari **Ina-Geoportal** (disajikan melalui GeoServer WMS).
-- **Jaringan sungai & jalan:** Data spasial jaringan sungai (sumber mata air) dan jaringan jalan dari **Geoportal Kabupaten Klaten** (disajikan melalui GeoServer WMS).
-- **Peta dasar:** *Basemap* web interaktif pada Leaflet JS.
+## Sumber Data
 
-## 4. Tangkapan Layar
+- **Data destinasi wisata air**: Lokasi, jenis, tiket masuk, jam buka, koordinat, dan foto di tabel `wisata_air` (MySQL)[cite: 1, 8].
+- **Batas administrasi kecamatan**: Ina-Geoportal (via GeoServer WMS)[cite: 7, 8].
+- **Jaringan sungai & jalan**: Geoportal Kabupaten Klaten (via GeoServer WMS)[cite: 7, 8].
+- **Peta dasar**: *Basemap* web interaktif pada Leaflet JS[cite: 1, 8].
 
-**Beranda (`index.html`)**
+## Tangkapan Layar
 
-|  1 |  2 |  3 |
-| :---: | :---: | :---: |
-| ![Beranda 1](docs/beranda1.png) | ![Beranda 2](docs/beranda2.png) | ![Beranda 3](docs/beranda3.png) |
+### Beranda (`index.html`)
 
-**Katalog Destinasi (`destinasi.php`)**
+![Beranda 1](docs/beranda1.png)
 
-|  1 | 2 |
-| :---: | :---: |
-| ![Destinasi 1](docs/destinasi1.png) | ![Destinasi 2](docs/destinasi2.png) |
-|  3 |  4 |
-| :---: | :---: |
-| ![Destinasi 3](docs/destinasi3.png) | ![Destinasi 4](docs/destinasi4.png) |
+![Beranda 2](docs/beranda2.png)
 
-**Peta Interaktif (`map.html`)**
+![Beranda 3](docs/beranda3.png)
+
+### Katalog Destinasi (`destinasi.php`)
+
+![Destinasi 1](docs/destinasi1.png)
+
+![Destinasi 2](docs/destinasi2.png)
+
+![Destinasi 3](docs/destinasi3.png)
+
+![Destinasi 4](docs/destinasi4.png)
+
+### Peta Interaktif (`map.html`)
 
 ![Peta Interaktif](docs/peta.png)
 
-**Data Tabel (`table.php`)**
+### Data Tabel (`table.php`)
 
-| Tabel Data |
-| :---: | :---: |
-| ![Tabel Data 1](docs/tabeldata1.png) | ![Tabel Data 2](docs/tabeldata2.png) |
+![Tabel Data 1](docs/tabeldata1.png)
 
-**Tambah Data (`tambah.php`)**
+![Tabel Data 2](docs/tabeldata2.png)
+
+### Tambah Data (`tambah.php`)
 
 ![Tambah Data](docs/tambahdata.png)
 
-**Tentang Web (`tentang.php`)**
+### Tentang Web (`tentang.php`)
 
-| ![Tentang 1](docs/tentangweb1.png) | ![Tentang 2](docs/tentangweb2.png) |
+![Tentang 1](docs/tentangweb1.png)
 
-> *Catatan: Pastikan ekstensi file (`.png`/`.jpg`) di atas sama persis dengan yang ada di folder `docs/` ya!*
+![Tentang 2](docs/tentangweb2.png)
 
-## 5. Cara Menjalankan
-1. Pasang **XAMPP**, lalu nyalakan layanan **Apache** dan **MySQL**.
-2. Pastikan folder proyek berada di `C:\xampp\htdocs\pgweb\project_uas`.
-3. Buka `http://localhost/phpmyadmin`, buat database, lalu siapkan tabel `wisata_air`.
-4. Sesuaikan pengaturan koneksi database pada `config/koneksi.php` bila MySQL memakai *password*.
-5. Nyalakan **GeoServer** lokal agar *layer* WMS (batas kecamatan, sungai, dan jalan) dapat tampil dengan sempurna di peta.
-6. Buka `http://localhost/pgweb/project_uas/index.html` di peramban.
+> Sesuaikan ekstensi (`.png`/`.jpg`) dengan nama file asli di folder `docs/`[cite: 9].
 
-## 6. Struktur Folder
+## Poster Proyek
+
+- **Poster TirtaKlaten WebGIS**: [Buka Poster di Canva](https://canva.link/r1mf72tzd5pz624)[cite: 10]
+
+## Cara Menjalankan
+
+1. Nyalakan **Apache** dan **MySQL** di XAMPP.
+2. Letakkan proyek di `C:\xampp\htdocs\pgweb\project_uas`[cite: 5, 6].
+3. Siapkan database dan tabel `wisata_air` di phpMyAdmin sesuai `config/koneksi.php`[cite: 1, 5, 8].
+4. Aktifkan **GeoServer** bila ingin menampilkan *layer* WMS[cite: 7, 8].
+5. Buka `http://localhost/pgweb/project_uas/index.html`[cite: 1, 5].
+
+## Struktur Folder
+
 ```text
 project_uas/
 ├── api/
@@ -98,15 +108,25 @@ project_uas/
 ├── tentang.php               # Halaman informasi aplikasi & sumber data
 └── README.md
 
-## 7. Poster Proyek
-- **Poster TirtaKlaten WebGIS:** [Buka Poster di Canva](https://canva.link/r1mf72tzd5pz624)
+```
 
-## 8. Keterbatasan
-- Formulir tambah dan hapus data belum dilengkapi sistem *login* atau autentikasi pengguna, sehingga paling aman digunakan untuk lingkungan lokal atau demonstrasi tugas.
-- Harga tiket masuk, jam buka, dan ketersediaan fasilitas dapat berubah sewaktu-waktu sesuai kebijakan pengelola masing-masing destinasi.
-- Tampilan *layer* WMS bergantung pada ketersediaan serta aksesibilitas layanan GeoServer yang aktif.
+## Poster Proyek
 
-## 9. Identitas Penyusun
-- **Nama:** Chelsea Kirania Putri Arintaka
-- **NIM:** 25/557897/SV/26251
-- **Program Studi:** D4 (Sarjana Terapan) Sistem Informasi Geografis, Sekolah Vokasi, Universitas Gadjah Mada
+- **Poster TirtaKlaten WebGIS**: [Buka Poster di Canva](https://canva.link/r1mf72tzd5pz624)
+
+## Kelebihan & Kekurangan
+
+### Kelebihan
+- Terhubung langsung antara database MySQL, tabel CRUD (`tambah.php`, `table.php`, `hapus.php`), dan peta interaktif (`map.html`).
+- Menggabungkan titik wisata air dengan *layer* spasial pendukung (administrasi, sungai, jalan) lewat GeoServer WMS.
+- Pencarian tabel *real-time*, *badge* kategori, dan navigasi fokus ke titik peta memudahkan presentasi.
+
+### Kekurangan
+- Belum ada sistem *login* atau autentikasi pada form tambah/hapus data, sehingga paling aman dipakai untuk lokal atau demo.
+- Tarif tiket, jam buka, dan ketersediaan *layer* WMS bergantung pada pembaruan pengelola serta layanan GeoServer yang aktif.
+
+## Identitas Penyusun
+
+- **Nama**: Chelsea Kirania Putri Arintaka
+- **NIM**: 25/557897/SV/26251
+- **Program Studi**: D4 (Sarjana Terapan) Sistem Informasi Geografis, Sekolah Vokasi, Universitas Gadjah Mada
